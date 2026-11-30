@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://bibbeok18rh6c"]
+
+[ext_resource type="FontFile" uid="uid://ckjod6ci2b1j3" path="res://Data/UI/Fonts/ofont.ru_Russo One Gameloft.ttf" id="1_vs3w3"]
+[ext_resource type="Theme" uid="uid://cr5g5kjxpl6yb" path="res://Data/UI/Theme/lineEdit_theme.tres" id="2_4qjkp"]
+[ext_resource type="Theme" uid="uid://bwj2ikntkaskk" path="res://Data/UI/Theme/main_theme.tres" id="2_vqe4q"]
+[ext_resource type="Texture2D" uid="uid://cx1dgmr4ij2uj" path="res://Data/UI/Icons/hashtag.png" id="3_os7lt"]
+[ext_resource type="Texture2D" uid="uid://bwinc356n85vf" path="res://Data/UI/Icons/user.png" id="4_4qjkp"]
+[ext_resource type="Shader" uid="uid://csy1lewpeoqgd" path="res://Data/UI/Theme/IconColor.gdshader" id="4_xy07v"]
+[ext_resource type="Texture2D" uid="uid://cfcdruscdxv3" path="res://Data/UI/Icons/monitor.png" id="5_hpavs"]
+[ext_resource type="Theme" uid="uid://di0xsp4vm40kj" path="res://Data/UI/Theme/button_theme.tres" id="5_xy07v"]
+[ext_resource type="Texture2D" uid="uid://u18rcj1yktg5" path="res://Data/UI/Icons/remove.png" id="6_xy07v"]
+
+[sub_resource type="Gradient" id="Gradient_v1gob"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.03529412, 0.043137256, 0.05882353, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hpavs"]
+gradient = SubResource("Gradient_v1gob")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3oxsn"]
+shader = ExtResource("4_xy07v")
+shader_parameter/new_color = Color(0.231, 0.247, 0.302, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tnich"]
+shader = ExtResource("4_xy07v")
+shader_parameter/new_color = Color(0.231, 0.247, 0.302, 1)
+
+[node name="JoinRoom" type="Control" unique_id=1277458421]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=523610614]
+position = Vector2(576, 324)
+scale = Vector2(17.999998, 10.125)
+texture = SubResource("GradientTexture2D_hpavs")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1207997689]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 155
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2117827250]
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2071471844]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.91764706, 0.9490196, 1)
+theme_override_fonts/font = ExtResource("1_vs3w3")
+theme_override_font_sizes/font_size = 38
+text = "Подключение к комнате
+
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=791050141]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.94
+
+[node name="IPAdress" type="LineEdit" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=836566142]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("2_4qjkp")
+placeholder_text = "IP-адрес"
+max_length = 30
+context_menu_enabled = false
+
+[node name="Icon" type="Panel" parent="MarginContainer/VBoxContainer/VBoxContainer/IPAdress" unique_id=1900619313]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 51.0
+offset_bottom = 60.0
+theme = ExtResource("2_vqe4q")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/VBoxContainer/IPAdress/Icon" unique_id=104174564]
+material = SubResource("ShaderMaterial_3oxsn")
+custom_maximum_size = Vector2(35, 35)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.5
+offset_top = 12.5
+offset_right = -3.5
+offset_bottom = -12.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_hpavs")
+expand_mode = 1
+
+[node name="Remove" type="Sprite2D" parent="MarginContainer/VBoxContainer/VBoxContainer/IPAdress/Icon/TextureRect" unique_id=1525958425]
+material = SubResource("ShaderMaterial_tnich")
+position = Vector2(48.5, 16.5)
+rotation = 1.5707964
+scale = Vector2(0.08450084, 0.05899115)
+texture = ExtResource("6_xy07v")
+
+[node name="RoomCode" type="LineEdit" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=709245755]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("2_4qjkp")
+placeholder_text = "Код комнаты"
+max_length = 30
+context_menu_enabled = false
+
+[node name="Icon" type="Panel" parent="MarginContainer/VBoxContainer/VBoxContainer/RoomCode" unique_id=1938598596]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 51.0
+offset_bottom = 60.0
+theme = ExtResource("2_vqe4q")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/VBoxContainer/RoomCode/Icon" unique_id=390296016]
+material = SubResource("ShaderMaterial_3oxsn")
+custom_maximum_size = Vector2(35, 35)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.5
+offset_top = 12.5
+offset_right = -3.5
+offset_bottom = -12.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_os7lt")
+expand_mode = 1
+
+[node name="Remove2" type="Sprite2D" parent="MarginContainer/VBoxContainer/VBoxContainer/RoomCode/Icon" unique_id=901093804]
+material = SubResource("ShaderMaterial_tnich")
+position = Vector2(60, 30)
+rotation = 1.5707964
+scale = Vector2(0.08450084, 0.05899115)
+texture = ExtResource("6_xy07v")
+
+[node name="def3" type="LineEdit" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=533166401]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("2_4qjkp")
+placeholder_text = "Никнейм"
+max_length = 30
+context_menu_enabled = false
+
+[node name="Icon" type="Panel" parent="MarginContainer/VBoxContainer/VBoxContainer/def3" unique_id=1559557020]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 51.0
+offset_bottom = 60.0
+theme = ExtResource("2_vqe4q")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/VBoxContainer/def3/Icon" unique_id=1420917263]
+material = SubResource("ShaderMaterial_3oxsn")
+custom_maximum_size = Vector2(35, 35)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.5
+offset_top = 12.5
+offset_right = -3.5
+offset_bottom = -12.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_4qjkp")
+expand_mode = 1
+
+[node name="Remove3" type="Sprite2D" parent="MarginContainer/VBoxContainer/VBoxContainer/def3/Icon" unique_id=966566097]
+material = SubResource("ShaderMaterial_tnich")
+position = Vector2(60, 30)
+rotation = 1.5707964
+scale = Vector2(0.08450084, 0.05899115)
+texture = ExtResource("6_xy07v")
+
+[node name="Connect" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1933019205]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 10
+theme = ExtResource("5_xy07v")
+text = "Подключится"
