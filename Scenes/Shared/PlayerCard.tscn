@@ -1,9 +1,62 @@
 [gd_scene format=3 uid="uid://x76dlehy4wei"]
 
-[node name="PlayerCard" type="Control" unique_id=647324551]
-layout_mode = 3
+[ext_resource type="Shader" uid="uid://csy1lewpeoqgd" path="res://Data/UI/Theme/IconColor.gdshader" id="1_0qq7q"]
+[ext_resource type="Texture2D" uid="uid://bwinc356n85vf" path="res://Data/UI/Icons/user.png" id="2_0kaku"]
+[ext_resource type="FontFile" uid="uid://ckjod6ci2b1j3" path="res://Data/UI/Fonts/ofont.ru_Russo One Gameloft.ttf" id="3_mu0m8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykuys"]
+content_margin_left = 11.0
+content_margin_top = 11.0
+content_margin_right = 11.0
+content_margin_bottom = 11.0
+bg_color = Color(0.0627451, 0.07058824, 0.09411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.24705882, 0.3019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Theme" id="Theme_aru8s"]
+Panel/styles/panel = SubResource("StyleBoxFlat_ykuys")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ykuys"]
+shader = ExtResource("1_0qq7q")
+shader_parameter/new_color = Color(0.231, 0.247, 0.302, 1)
+
+[node name="PlayerCard" type="Panel" unique_id=539808246]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = SubResource("Theme_aru8s")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1765773232]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=185623789]
+material = SubResource("ShaderMaterial_ykuys")
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.8
+texture = ExtResource("2_0kaku")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1930482097]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("3_mu0m8")
+theme_override_font_sizes/font_size = 22
+text = "Player1"
+horizontal_alignment = 1
+vertical_alignment = 2

@@ -1,17 +1,166 @@
-[gd_scene format=3 uid="uid://dbw83tkawjweg"]
+[gd_scene format=3 uid="uid://ds7hl1l3nq2w0"]
 
+[ext_resource type="Theme" uid="uid://u5bqrjmw02eh" path="res://Data/UI/Theme/line_theme.tres" id="1_ehxgq"]
 [ext_resource type="FontFile" uid="uid://ckjod6ci2b1j3" path="res://Data/UI/Fonts/ofont.ru_Russo One Gameloft.ttf" id="1_r2g0l"]
-[ext_resource type="Theme" uid="uid://bwj2ikntkaskk" path="res://Data/UI/Theme/main_theme.tres" id="2_bwaol"]
+[ext_resource type="FontFile" uid="uid://bgr41nggqmsgk" path="res://Data/UI/Fonts/Jambilee.ttf" id="2_ehxgq"]
 [ext_resource type="Theme" uid="uid://di0xsp4vm40kj" path="res://Data/UI/Theme/button_theme.tres" id="3_ppng4"]
 
 [sub_resource type="Gradient" id="Gradient_v1gob"]
 offsets = PackedFloat32Array(0)
 colors = PackedColorArray(0.03529412, 0.043137256, 0.05882353, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_bwaol"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xxlic"]
 gradient = SubResource("Gradient_v1gob")
 
-[node name="HostLobby" type="Control" unique_id=1731959631]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1iwv3"]
+bg_color = Color(0.048416138, 0.054866776, 0.07421875, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.24705882, 0.3019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cdwrf"]
+bg_color = Color(0.0627451, 0.07058824, 0.09411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2326355, 0.24777898, 0.30078125, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wldr2"]
+bg_color = Color(0.047912598, 0.055465683, 0.078125, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.24705882, 0.3019608, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+expand_margin_left = 5.0
+expand_margin_top = 2.0
+expand_margin_right = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bf74c"]
+bg_color = Color(0.047912598, 0.055465683, 0.078125, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.24705882, 0.3019608, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+expand_margin_left = 5.0
+expand_margin_top = 2.0
+expand_margin_right = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5x0rv"]
+content_margin_left = 70.0
+content_margin_right = 18.0
+bg_color = Color(0.0627451, 0.07058824, 0.09411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.23137255, 0.3019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h8pud"]
+content_margin_left = 26.0
+content_margin_right = 26.0
+bg_color = Color(0.05319214, 0.0604019, 0.08203125, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.23137255, 0.24705882, 0.3019608, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 11
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2g0l"]
+content_margin_left = 26.0
+content_margin_right = 26.0
+bg_color = Color(0.0627451, 0.07058824, 0.09411765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.23137255, 0.24705882, 0.3019608, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 11
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a1fcr"]
+content_margin_left = 26.0
+content_margin_right = 26.0
+bg_color = Color(0.041763306, 0.04792403, 0.06640625, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.23137255, 0.24705882, 0.3019608, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 11
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aru8s"]
+bg_color = Color(0.0627451, 0.07058824, 0.09411765, 0.7921569)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.24705882, 0.3019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Theme" id="Theme_ur4xt"]
+Button/font_sizes/font_size = 23
+Button/fonts/font = ExtResource("1_r2g0l")
+Button/styles/hover = SubResource("StyleBoxFlat_1iwv3")
+Button/styles/normal = SubResource("StyleBoxFlat_cdwrf")
+Button/styles/pressed = SubResource("StyleBoxFlat_wldr2")
+LineEdit/colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+LineEdit/colors/font_placeholder_color = Color(0.29716492, 0.31564713, 0.37109375, 1)
+LineEdit/font_sizes/font_size = 18
+LineEdit/fonts/font = ExtResource("1_r2g0l")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_bf74c")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_5x0rv")
+OptionButton/font_sizes/font_size = 17
+OptionButton/fonts/font = ExtResource("1_r2g0l")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_h8pud")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_r2g0l")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_a1fcr")
+Panel/styles/panel = SubResource("StyleBoxFlat_aru8s")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_1iwv3")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_cdwrf")
+
+[node name="HostLobby" type="Control" unique_id=1745559898]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,12 +168,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BackGround" type="Sprite2D" parent="." unique_id=1145436181]
+[node name="BackGround" type="Sprite2D" parent="." unique_id=827025714]
 position = Vector2(576, 324)
 scale = Vector2(17.999998, 10.125)
-texture = SubResource("GradientTexture2D_bwaol")
+texture = SubResource("GradientTexture2D_xxlic")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1997568997]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=436791191]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,43 +185,73 @@ theme_override_constants/margin_top = 70
 theme_override_constants/margin_right = 155
 theme_override_constants/margin_bottom = 100
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=790157352]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=237165214]
 layout_mode = 2
 
-[node name="SceneName" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2146136323]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=681317848]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9098039, 0.91764706, 0.9490196, 1)
-theme_override_fonts/font = ExtResource("1_r2g0l")
-theme_override_font_sizes/font_size = 38
-text = "Создать команту
+size_flags_horizontal = 3
 
-"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1370321337]
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1149604584]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
 theme_override_fonts/font = ExtResource("1_r2g0l")
-theme_override_font_sizes/font_size = 20
-text = "Выберите викторину:"
+theme_override_font_sizes/font_size = 22
+text = "Код комнаты"
 
-[node name="OptionButton" type="OptionButton" parent="MarginContainer/VBoxContainer" unique_id=1749193740]
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1291928284]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-theme = ExtResource("2_bwaol")
-selected = 0
-item_count = 3
-popup/item_0/text = "Программирование"
-popup/item_0/id = 0
-popup/item_1/text = "Английский"
-popup/item_1/id = 1
-popup/item_2/text = "Математика"
-popup/item_2/id = 2
+theme = SubResource("Theme_ur4xt")
 
-[node name="Create" type="Button" parent="MarginContainer/VBoxContainer" unique_id=297567808]
-custom_minimum_size = Vector2(0, 70)
+[node name="RoomCode" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/Panel" unique_id=1686882390]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ehxgq")
+theme_override_font_sizes/font_size = 36
+text = "739251"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayersCount" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=809055988]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 10
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("1_r2g0l")
+theme_override_font_sizes/font_size = 22
+text = "
+Игроки (0/0)"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1075995150]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/ScrollContainer" unique_id=1578747038]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer" unique_id=1891777481]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_stretch_ratio = 0.3
+theme = ExtResource("1_ehxgq")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=709665356]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="StartGame" type="Button" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=295884627]
+unique_name_in_owner = true
+layout_mode = 2
 theme = ExtResource("3_ppng4")
-text = "Создать"
+text = "Начать игру"
