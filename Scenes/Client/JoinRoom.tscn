@@ -5,7 +5,6 @@
 [ext_resource type="Theme" uid="uid://cr5g5kjxpl6yb" path="res://Data/UI/Theme/lineEdit_theme.tres" id="2_4qjkp"]
 [ext_resource type="Theme" uid="uid://bwj2ikntkaskk" path="res://Data/UI/Theme/main_theme.tres" id="2_vqe4q"]
 [ext_resource type="Texture2D" uid="uid://cx1dgmr4ij2uj" path="res://Data/UI/Icons/hashtag.png" id="3_os7lt"]
-[ext_resource type="Texture2D" uid="uid://bwinc356n85vf" path="res://Data/UI/Icons/user.png" id="4_4qjkp"]
 [ext_resource type="Shader" uid="uid://csy1lewpeoqgd" path="res://Data/UI/Theme/IconColor.gdshader" id="4_xy07v"]
 [ext_resource type="Texture2D" uid="uid://cfcdruscdxv3" path="res://Data/UI/Icons/monitor.png" id="5_hpavs"]
 [ext_resource type="Theme" uid="uid://di0xsp4vm40kj" path="res://Data/UI/Theme/button_theme.tres" id="5_xy07v"]
@@ -165,33 +164,10 @@ offset_right = 51.0
 offset_bottom = 60.0
 theme = ExtResource("2_vqe4q")
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/VBoxContainer/NickNameLine/Icon" unique_id=1420917263]
-material = SubResource("ShaderMaterial_3oxsn")
-custom_maximum_size = Vector2(35, 35)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 11.5
-offset_top = 12.5
-offset_right = -3.5
-offset_bottom = -12.5
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("4_4qjkp")
-expand_mode = 1
-
-[node name="Remove3" type="Sprite2D" parent="MarginContainer/VBoxContainer/VBoxContainer/NickNameLine/Icon" unique_id=966566097]
-material = SubResource("ShaderMaterial_tnich")
-position = Vector2(60, 30)
-rotation = 1.5707964
-scale = Vector2(0.08450084, 0.05899115)
-texture = ExtResource("6_xy07v")
-
-[node name="Connect" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1933019205]
+[node name="Connect" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=169578426]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 10
 theme = ExtResource("5_xy07v")
-text = "Подключится"
+text = "Подключиться"

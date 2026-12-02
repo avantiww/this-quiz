@@ -185,7 +185,7 @@ grow_vertical = 2
 theme_override_constants/margin_left = 150
 theme_override_constants/margin_top = 70
 theme_override_constants/margin_right = 155
-theme_override_constants/margin_bottom = 100
+theme_override_bottom = 100
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=237165214]
 layout_mode = 2
@@ -221,40 +221,4 @@ text = "000000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlayersCount" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=809055988]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
-theme_override_fonts/font = ExtResource("1_r2g0l")
-theme_override_font_sizes/font_size = 22
-text = "
-Игроки (0/0)"
-
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1075995150]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="PlayersList" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/ScrollContainer" unique_id=1578747038]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer" unique_id=1891777481]
-custom_minimum_size = Vector2(2, 0)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_stretch_ratio = 0.3
-theme = ExtResource("1_ehxgq")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=709665356]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_bottom = 100
-
-[node name="StartGame" type="Button" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=295884627]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("3_ppng4")
-text = "Начать игру"
+[node name="PlayersCount" type="Label"
