@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://tn2hc6r12ai3"]
+
+[ext_resource type="FontFile" uid="uid://ckjod6ci2b1j3" path="res://Data/UI/Fonts/ofont.ru_Russo One Gameloft.ttf" id="1_6b61n"]
+[ext_resource type="Script" uid="uid://cgtm0mp2rhugl" path="res://Scripts/UIControllers/UIPlayerLobby.cs" id="1_larhg"]
+[ext_resource type="Theme" uid="uid://u5bqrjmw02eh" path="res://Data/UI/Theme/line_theme.tres" id="2_6b61n"]
+[ext_resource type="PackedScene" uid="uid://x76dlehy4wei" path="res://Scenes/Shared/PlayerCard.tscn" id="2_27rk3"]
+
+[sub_resource type="Gradient" id="Gradient_v1gob"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.03529412, 0.043137256, 0.05882353, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_27rk3"]
+gradient = SubResource("Gradient_v1gob")
+
+[node name="PlayerLobby" type="Control" unique_id=1585275809]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_larhg")
+PlayerCardScene = ExtResource("2_27rk3")
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=652851548]
+position = Vector2(576, 324)
+scale = Vector2(17.999998, 10.125)
+texture = SubResource("GradientTexture2D_27rk3")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=445707991]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 155
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=348540664]
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1771781505]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.91764706, 0.9490196, 1)
+theme_override_fonts/font = ExtResource("1_6b61n")
+theme_override_font_sizes/font_size = 38
+text = "Ожидание начала игры...
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayersContainer" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=1699009766]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.46
+columns = 4
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1110123496]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.19
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/Control" unique_id=533344942]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 47.0
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_6b61n")
+
+[node name="RoomCode" type="Label" parent="MarginContainer/VBoxContainer/Control" unique_id=1603217877]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.0
+offset_top = -23.0
+offset_right = 67.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("1_6b61n")
+theme_override_font_sizes/font_size = 20
+text = "Комната: 739251"
+horizontal_alignment = 1
+vertical_alignment = 1

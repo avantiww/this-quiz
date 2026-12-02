@@ -1,0 +1,55 @@
+{
+  "QuizName": "Космос и астрономия",
+  "Questions": [
+    {
+      "QuestionID": 1,
+      "QuestionText": "Какая планета Солнечной системы самая большая?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Сатурн", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Юпитер", "IsTrue": true },
+        { "AnswerID": 3, "AnswerText": "Нептун", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Земля", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 2,
+      "QuestionText": "Кто был первым человеком, вышедшим в открытый космос?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Юрий Гагарин", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Нил Армстронг", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "Алексей Леонов", "IsTrue": true },
+        { "AnswerID": 4, "AnswerText": "Герман Титов", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 3,
+      "QuestionText": "Сколько планет в Солнечной системе?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "7", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "8", "IsTrue": true },
+        { "AnswerID": 3, "AnswerText": "9", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "10", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 4,
+      "QuestionText": "Как называется наша галактика?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Туманность Андромеды", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Галактика Треугольника", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "Млечный Путь", "IsTrue": true },
+        { "AnswerID": 4, "AnswerText": "Большое Магелланово Облако", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 5,
+      "QuestionText": "Какая планета известна своими ярко выраженными кольцами?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Марс", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Венера", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "Меркурий", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Сатурн", "IsTrue": true }
+      ]
+    }
+  ]
+}

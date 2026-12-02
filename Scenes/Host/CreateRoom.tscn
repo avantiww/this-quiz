@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dbw83tkawjweg"]
+
+[ext_resource type="Script" uid="uid://b1r776ur7b3p2" path="res://Scripts/UIControllers/UICreateRoom.cs" id="1_0ki0o"]
+[ext_resource type="FontFile" uid="uid://ckjod6ci2b1j3" path="res://Data/UI/Fonts/ofont.ru_Russo One Gameloft.ttf" id="1_rtpdq"]
+[ext_resource type="Theme" uid="uid://bwj2ikntkaskk" path="res://Data/UI/Theme/main_theme.tres" id="2_0ki0o"]
+[ext_resource type="Theme" uid="uid://di0xsp4vm40kj" path="res://Data/UI/Theme/button_theme.tres" id="3_ybfuw"]
+
+[sub_resource type="Gradient" id="Gradient_v1gob"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.03529412, 0.043137256, 0.05882353, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bwaol"]
+gradient = SubResource("Gradient_v1gob")
+
+[node name="HostLobby" type="Control" unique_id=1731959631]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0ki0o")
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=1145436181]
+position = Vector2(576, 324)
+scale = Vector2(17.999998, 10.125)
+texture = SubResource("GradientTexture2D_bwaol")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1997568997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 155
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=790157352]
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2146136323]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.91764706, 0.9490196, 1)
+theme_override_fonts/font = ExtResource("1_rtpdq")
+theme_override_font_sizes/font_size = 38
+text = "Создать команту
+
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1370321337]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("1_rtpdq")
+theme_override_font_sizes/font_size = 20
+text = "Выберите викторину:"
+
+[node name="Quizzes" type="OptionButton" parent="MarginContainer/VBoxContainer" unique_id=1749193740]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("2_0ki0o")
+
+[node name="Create" type="Button" parent="MarginContainer/VBoxContainer" unique_id=297567808]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 10
+theme = ExtResource("3_ybfuw")
+text = "Создать"
