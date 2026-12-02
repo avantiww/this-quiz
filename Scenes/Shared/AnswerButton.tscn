@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://drqlpa8cmpb82"]
+
+[ext_resource type="Theme" uid="uid://di0xsp4vm40kj" path="res://Data/UI/Theme/button_theme.tres" id="1_bytuw"]
+[ext_resource type="Script" uid="uid://bqmapq2o7si7b" path="res://Scripts/UIComponents/AnswerButton.cs" id="2_plnya"]
+
+[node name="AnswerButton" type="Button" unique_id=778068634]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_bytuw")
+text = "Ответ"
+script = ExtResource("2_plnya")

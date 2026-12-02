@@ -32,7 +32,7 @@ public partial class UIHostLobby : Control
 
 		if (PlayerCountLb != null)
 		{
-			PlayerCountLb.Text = $"Игроки: {players.Count - 1} / {NetworkManager.Instance.MaxPlayers}";
+			PlayerCountLb.Text = $"\nИгроки: {players.Count - 1} / {NetworkManager.Instance.MaxPlayers}";
 		}
 
 		if (PlayersList != null)

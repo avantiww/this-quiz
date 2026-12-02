@@ -13,7 +13,7 @@ public partial class UIPlayerLobby : Control
 		RoomCode = GetNodeOrNull<Label>("%RoomCode");
 		
 		if (RoomCode != null)
-			RoomCode.Text = EventBus.Instance.ClientTrueCode;
+			RoomCode.Text = $"Комната: {EventBus.Instance.ClientTrueCode}";
 
 		EventBus.Instance.PlayersListUpdated += UpdatePlayersGrid;
 

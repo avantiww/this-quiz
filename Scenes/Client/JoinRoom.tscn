@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cfcdruscdxv3" path="res://Data/UI/Icons/monitor.png" id="5_hpavs"]
 [ext_resource type="Theme" uid="uid://di0xsp4vm40kj" path="res://Data/UI/Theme/button_theme.tres" id="5_xy07v"]
 [ext_resource type="Texture2D" uid="uid://u18rcj1yktg5" path="res://Data/UI/Icons/remove.png" id="6_xy07v"]
+[ext_resource type="Texture2D" uid="uid://bwinc356n85vf" path="res://Data/UI/Icons/user.png" id="9_hpavs"]
 
 [sub_resource type="Gradient" id="Gradient_v1gob"]
 offsets = PackedFloat32Array(0)
@@ -163,6 +164,29 @@ offset_left = 1.0
 offset_right = 51.0
 offset_bottom = 60.0
 theme = ExtResource("2_vqe4q")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/VBoxContainer/NickNameLine/Icon" unique_id=420987851]
+material = SubResource("ShaderMaterial_3oxsn")
+custom_maximum_size = Vector2(35, 35)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.5
+offset_top = 12.5
+offset_right = -3.5
+offset_bottom = -12.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_hpavs")
+expand_mode = 1
+
+[node name="Remove3" type="Sprite2D" parent="MarginContainer/VBoxContainer/VBoxContainer/NickNameLine/Icon" unique_id=1745866349]
+material = SubResource("ShaderMaterial_tnich")
+position = Vector2(60, 30)
+rotation = 1.5707964
+scale = Vector2(0.08450084, 0.05899115)
+texture = ExtResource("6_xy07v")
 
 [node name="Connect" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=169578426]
 unique_name_in_owner = true
