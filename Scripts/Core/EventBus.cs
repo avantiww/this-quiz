@@ -13,8 +13,17 @@ public partial class EventBus : Node
 	[Signal] public delegate void JoinedRoomEventHandler();
 	[Signal] public delegate void PlayersListUpdatedEventHandler();
 
-	public override void _EnterTree()
-	{
-		Instance = this;
-	}
+	[Signal] public delegate void QuestionReceivedEventHandler(
+		int index, int total, string text, string[] answers, float duration);
+
+	[Signal] public delegate void AnswerResultEventHandler(
+		long peerId, int answerId, bool isCorrect, int correctAnswerId);
+
+	[Signal] public delegate void GameFinishedEventHandler();
+	[Signal] public delegate void SceneChangeRequestedEventHandler(string scenePath);
+	[Signal] public delegate void PauseChangedEventHandler(bool paused);
+
+	[Signal] public delegate void ResultsReadyEventHandler();
+
+	public override void _EnterTree() => Instance = this;
 }

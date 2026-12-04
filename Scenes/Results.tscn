@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://df3oa85vqrib2"]
+
+[ext_resource type="Script" uid="uid://df0gqyh71gahl" path="res://Scripts/UIControllers/UIResults.cs" id="1_y0vmt"]
+[ext_resource type="FontFile" uid="uid://ckjod6ci2b1j3" path="res://Data/UI/Fonts/ofont.ru_Russo One Gameloft.ttf" id="2_pmqhg"]
+[ext_resource type="Theme" uid="uid://bcxkmrvvhn8uk" path="res://Data/UI/Theme/panel_theme.tres" id="3_ij76f"]
+[ext_resource type="Texture2D" uid="uid://ccudkh2ib4k2b" path="res://Data/UI/Icons/trophy (1).png" id="4_eptsx"]
+[ext_resource type="Texture2D" uid="uid://b8qvt1gg6a4i7" path="res://Data/UI/Icons/trophy.png" id="5_5of2g"]
+[ext_resource type="Texture2D" uid="uid://b3c3idu1jphhb" path="res://Data/UI/Icons/cup.png" id="6_vxful"]
+[ext_resource type="Theme" uid="uid://di0xsp4vm40kj" path="res://Data/UI/Theme/button_theme.tres" id="7_84ase"]
+
+[sub_resource type="Gradient" id="Gradient_v1gob"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.03529412, 0.043137256, 0.05882353, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_amv7u"]
+gradient = SubResource("Gradient_v1gob")
+
+[node name="Results" type="Control" unique_id=33955272]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y0vmt")
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=1590789838]
+position = Vector2(576, 324)
+scale = Vector2(17.999998, 10.125)
+texture = SubResource("GradientTexture2D_amv7u")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=25440598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 155
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2073852498]
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/VBoxContainer" unique_id=918315771]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.9098039, 0.91764706, 0.9490196, 1)
+theme_override_fonts/font = ExtResource("2_pmqhg")
+theme_override_font_sizes/font_size = 38
+text = "Результаты викторины
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1279624804]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1987851544]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 22
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1156767190]
+layout_mode = 2
+
+[node name="Panel4" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer" unique_id=2000348676]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_ij76f")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel4" unique_id=62347445]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel4/MarginContainer" unique_id=1881941257]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel4/MarginContainer/VBoxContainer" unique_id=27989065]
+custom_maximum_size = Vector2(-1, 130)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.16
+texture = ExtResource("4_eptsx")
+expand_mode = 1
+
+[node name="SecondPlace" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel4/MarginContainer/VBoxContainer" unique_id=241238236]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("2_pmqhg")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Panel2" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer" unique_id=1943059205]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+theme = ExtResource("3_ij76f")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel2" unique_id=1680608612]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel2/MarginContainer" unique_id=539467510]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel2/MarginContainer/VBoxContainer" unique_id=590519751]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.16
+texture = ExtResource("5_5of2g")
+expand_mode = 1
+
+[node name="FirstPlace" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel2/MarginContainer/VBoxContainer" unique_id=1537049005]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("2_pmqhg")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Panel3" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer" unique_id=46612102]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_ij76f")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel3" unique_id=237808048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel3/MarginContainer" unique_id=1900010269]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel3/MarginContainer/VBoxContainer" unique_id=2132795425]
+custom_maximum_size = Vector2(-1, 130)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.16
+texture = ExtResource("6_vxful")
+expand_mode = 1
+
+[node name="ThirdPlace" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer/Panel3/MarginContainer/VBoxContainer" unique_id=53939194]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("2_pmqhg")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=569680976]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="PlayersStats" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer" unique_id=1944111916]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1769514692]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("7_84ase")
+text = "Завершить"

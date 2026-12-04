@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://bc58lu1yfm3ik"]
+
+[ext_resource type="Script" uid="uid://cy8vpn55pg2lt" path="res://Scripts/UIControllers/UIHostGame.cs" id="1_6olha"]
+[ext_resource type="FontFile" uid="uid://ckjod6ci2b1j3" path="res://Data/UI/Fonts/ofont.ru_Russo One Gameloft.ttf" id="2_jeu57"]
+[ext_resource type="Theme" uid="uid://di0xsp4vm40kj" path="res://Data/UI/Theme/button_theme.tres" id="3_teppg"]
+
+[sub_resource type="Gradient" id="Gradient_6olha"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.03529412, 0.043137256, 0.05882353, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ahqjs"]
+gradient = SubResource("Gradient_6olha")
+
+[node name="HostGame" type="Control" unique_id=281449637]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6olha")
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=1182849901]
+position = Vector2(576, 324)
+scale = Vector2(17.999998, 10.125)
+texture = SubResource("GradientTexture2D_ahqjs")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=68290509]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 155
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1807263954]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=603325536]
+layout_mode = 2
+
+[node name="QuizName" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1197606745]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("2_jeu57")
+theme_override_font_sizes/font_size = 20
+text = "Викторина: "
+
+[node name="QuestionNum" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1501253263]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("2_jeu57")
+theme_override_font_sizes/font_size = 20
+text = "Вопрос (1/10)"
+horizontal_alignment = 1
+
+[node name="Timer" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=662046932]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.6392157, 0.6627451, 0.73333335, 1)
+theme_override_fonts/font = ExtResource("2_jeu57")
+theme_override_font_sizes/font_size = 20
+text = "Время: "
+horizontal_alignment = 2
+
+[node name="QuestionText" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1080815598]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9098039, 0.91764706, 0.9490196, 1)
+theme_override_fonts/font = ExtResource("2_jeu57")
+theme_override_font_sizes/font_size = 28
+text = "Вопрос?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1852539767]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AnswersLog" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1107896518]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1404406838]
+custom_maximum_size = Vector2(-1, 70)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Stop" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1039021901]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_teppg")
+text = "Завершить"
+
+[node name="Pause" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1884734728]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_teppg")
+text = "Пауза"
+
+[node name="Next" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=282111758]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_teppg")
+text = "Следующий вопрос"

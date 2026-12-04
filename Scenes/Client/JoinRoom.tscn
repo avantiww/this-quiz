@@ -76,6 +76,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("2_4qjkp")
+text = "127.0.0.1"
 placeholder_text = "IP-адрес"
 max_length = 30
 context_menu_enabled = false

@@ -16,13 +16,11 @@ public partial class UIJoinRoom : Control
 		ConnectBtn = GetNodeOrNull<Button>("%Connect");
 		ConnectBtn.Pressed += JoinRoom;
 
-		// Подписываемся на успешный вход
 		EventBus.Instance.JoinedRoom += OnJoinedRoom;
 	}
 
 	public override void _ExitTree()
 	{
-		// Отписываемся при смене сцены
 		EventBus.Instance.JoinedRoom -= OnJoinedRoom;
 	}
 

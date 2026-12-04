@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3jly4vgvnovy"
-path="res://.godot/imported/friends.png-cb4f8abff2468d84f138dbd9730071ef.ctex"
+uid="uid://ccudkh2ib4k2b"
+path="res://.godot/imported/trophy (1).png-7bcd7db87642e24d8460b9f350a7b3bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Data/UI/Icons/friends.png"
-dest_files=["res://.godot/imported/friends.png-cb4f8abff2468d84f138dbd9730071ef.ctex"]
+source_file="res://Data/UI/Icons/trophy (1).png"
+dest_files=["res://.godot/imported/trophy (1).png-7bcd7db87642e24d8460b9f350a7b3bb.ctex"]
 
 [params]
 

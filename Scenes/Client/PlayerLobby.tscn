@@ -59,6 +59,9 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 0.46
 columns = 4
 
+[node name="PlayerCard" parent="MarginContainer/VBoxContainer/PlayersContainer" unique_id=539808246 instance=ExtResource("2_27rk3")]
+layout_mode = 2
+
 [node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1110123496]
 layout_mode = 2
 size_flags_vertical = 3

@@ -21,6 +21,8 @@ EventBus="*uid://dk4eauqut5fc0"
 QuizManager="*uid://b5xk3terfkbbx"
 AlgorihmManager="*uid://c73k6bvveg1ky"
 NetworkManager="*uid://vjnpw0onltq4"
+GameManager="*uid://jret4nlcev28"
+SceneChangeRequested="*uid://dq27ynsqbbkug"
 
 [display]
 

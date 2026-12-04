@@ -17,6 +17,9 @@ public partial class UIHostLobby : Control
 
 		EventBus.Instance.PlayersListUpdated += UpdatePlayersUI;
 
+		if (StartGameBtn != null)
+			StartGameBtn.Pressed += OnStartGamePressed;
+
 		int code = NetworkManager.Instance.CreateServer();
 		RoomCodeLb.Text = code.ToString();
 	}
@@ -26,29 +29,43 @@ public partial class UIHostLobby : Control
 		EventBus.Instance.PlayersListUpdated -= UpdatePlayersUI;
 	}
 
+	private void OnStartGamePressed()
+	{
+		if (NetworkManager.Instance.Players.Count < 2)
+		{
+			GD.PushWarning("[UIHostLobby] Нужно минимум 2 игрока.");
+			return;
+		}
+
+		var quiz = QuizManager.Instance.LoadQuizByName(EventBus.Instance.CurrentQuizName);
+		if (quiz == null)
+		{
+			GD.PrintErr("[UIHostLobby] Не удалось загрузить квиз.");
+			return;
+		}
+
+		StartGameBtn.Disabled = true;
+		GameManager.Instance.StartGame(quiz, NetworkManager.Instance.Players.Keys);
+	}
+
 	private void UpdatePlayersUI()
 	{
 		var players = NetworkManager.Instance.Players;
 
 		if (PlayerCountLb != null)
-		{
 			PlayerCountLb.Text = $"\nИгроки: {players.Count - 1} / {NetworkManager.Instance.MaxPlayers}";
-		}
 
 		if (PlayersList != null)
 		{
 			foreach (Node child in PlayersList.GetChildren())
-			{
 				child.QueueFree();
-			}
 
 			foreach (var player in players)
 			{
-				var playerLabel = new Label();
-
 				if (player.Value == "Host") continue;
+
+				var playerLabel = new Label();
 				playerLabel.Text = $"{player.Value}";
-				
 				PlayersList.AddChild(playerLabel);
 			}
 		}

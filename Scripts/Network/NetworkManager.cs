@@ -10,16 +10,14 @@ public partial class NetworkManager : Node
 
 	public int RoomCode { get; private set; }
 	public string LocalNickName { get; private set; }
-	
-	// Словарь всех игроков в комнате: PeerID -> NickName
+
 	public Dictionary<long, string> Players { get; private set; } = new();
+
+	public Dictionary<long, int> LastResults { get; private set; } = new();
 
 	private int _expectedCode;
 
-	public override void _EnterTree()
-	{
-		Instance = this;
-	}
+	public override void _EnterTree() => Instance = this;
 
 	public override void _Ready()
 	{
@@ -33,7 +31,6 @@ public partial class NetworkManager : Node
 	{
 		var peer = new ENetMultiplayerPeer();
 		Error error = peer.CreateServer(Port, MaxPlayers);
-
 		if (error != Error.Ok)
 		{
 			GD.PrintErr($"[NetworkManager] Ошибка создания сервера: {error}");
@@ -45,7 +42,8 @@ public partial class NetworkManager : Node
 		LocalNickName = hostNickName;
 
 		Players.Clear();
-		Players[1] = hostNickName; // У сервера в Godot всегда ID = 1
+		Players[1] = hostNickName;
+		LastResults.Clear();
 
 		GD.Print($"[NetworkManager] Сервер запущен. Код: {RoomCode}, Хост: {hostNickName}");
 		return RoomCode;
@@ -58,7 +56,6 @@ public partial class NetworkManager : Node
 
 		var peer = new ENetMultiplayerPeer();
 		Error error = peer.CreateClient(ipAddress, Port);
-
 		if (error != Error.Ok)
 		{
 			GD.PrintErr($"[NetworkManager] Не удалось инициировать подключение: {error}");
@@ -71,7 +68,6 @@ public partial class NetworkManager : Node
 
 	private void OnConnectedToServer()
 	{
-		// Отправляем хосту одновременно и код комнаты, и свой никнейм
 		RpcId(1, nameof(VerifyAndRegisterPlayer), _expectedCode, LocalNickName);
 	}
 
@@ -79,7 +75,6 @@ public partial class NetworkManager : Node
 	private void VerifyAndRegisterPlayer(int clientCode, string nickName)
 	{
 		if (!Multiplayer.IsServer()) return;
-
 		int senderId = Multiplayer.GetRemoteSenderId();
 
 		if (clientCode == RoomCode)
@@ -87,11 +82,8 @@ public partial class NetworkManager : Node
 			Players[senderId] = nickName;
 			GD.Print($"[NetworkManager] Игрок '{nickName}' (ID: {senderId}) вошел в комнату!");
 
-			// Рассылаем всем игрокам обновленный список участников
 			foreach (var player in Players)
-			{
 				Rpc(nameof(SyncPlayerData), player.Key, player.Value);
-			}
 
 			RpcId(senderId, nameof(OnJoinSuccess));
 		}
@@ -106,7 +98,6 @@ public partial class NetworkManager : Node
 	private void SyncPlayerData(long peerId, string nickName)
 	{
 		Players[peerId] = nickName;
-		// Уведомляем UI, что список игроков обновился
 		EventBus.Instance.EmitSignal(EventBus.SignalName.PlayersListUpdated);
 	}
 
@@ -114,28 +105,19 @@ public partial class NetworkManager : Node
 	private void OnJoinSuccess()
 	{
 		GD.Print("[NetworkManager] Успешный вход в комнату!");
-		// Уведомляем клиента, что можно переходить на сцену лобби
 		EventBus.Instance.EmitSignal(EventBus.SignalName.JoinedRoom);
 	}
 
-	private void OnPeerConnected(long id)
-	{
-		GD.Print($"[NetworkManager] Пир подключился: {id}");
-	}
+	private void OnPeerConnected(long id) => GD.Print($"[NetworkManager] Пир подключился: {id}");
 
 	private void OnPeerDisconnected(long id)
 	{
 		if (Players.ContainsKey(id))
 		{
 			Players.Remove(id);
-			// Если игрок вышел — тоже обновляем список на экране
 			EventBus.Instance.EmitSignal(EventBus.SignalName.PlayersListUpdated);
-		
-			// Сообщаем остальным клиентам, что игрок удален
 			if (Multiplayer.IsServer())
-			{
 				Rpc(nameof(RemovePlayerFromClients), id);
-			}
 		}
 	}
 
@@ -153,5 +135,68 @@ public partial class NetworkManager : Node
 	{
 		GD.PrintErr("[NetworkManager] Ошибка подключения к серверу.");
 		Multiplayer.MultiplayerPeer = null;
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false)]
+	public void ShowQuestion(int index, int total, string text, string[] answers, float duration)
+	{
+		EventBus.Instance.EmitSignal(
+			EventBus.SignalName.QuestionReceived, index, total, text, answers, duration);
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false)]
+	public void SubmitAnswer(int answerId)
+	{
+		if (!Multiplayer.IsServer()) return;
+		GameManager.Instance.HandleAnswer(Multiplayer.GetRemoteSenderId(), answerId);
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = true)]
+	public void BroadcastAnswerResult(long peerId, int answerId, bool isCorrect, int correctAnswerId)
+	{
+		EventBus.Instance.EmitSignal(
+			EventBus.SignalName.AnswerResult, peerId, answerId, isCorrect, correctAnswerId);
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = true)]
+	public void BroadcastGameFinished()
+	{
+		EventBus.Instance.EmitSignal(EventBus.SignalName.GameFinished);
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false)]
+	public void RequestSceneChange(string scenePath)
+	{
+		EventBus.Instance.EmitSignal(EventBus.SignalName.SceneChangeRequested, scenePath);
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false)]
+	public void SetClientPause(bool paused)
+	{
+		EventBus.Instance.EmitSignal(EventBus.SignalName.PauseChanged, paused);
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = true)]
+	public void BroadcastResults(long[] peerIds, int[] scores)
+	{
+		LastResults.Clear();
+		for (int i = 0; i < peerIds.Length && i < scores.Length; i++)
+			LastResults[peerIds[i]] = scores[i];
+
+		EventBus.Instance.EmitSignal(EventBus.SignalName.ResultsReady);
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false)]
+	public void ReturnToMainClient()
+	{
+		EventBus.Instance.EmitSignal(
+			EventBus.SignalName.SceneChangeRequested, "res://Scenes/Main.tscn");
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false)]
+	public void NotifyPlayerLeft(long peerId)
+	{
+		if (!Multiplayer.IsServer()) return;
+		GD.Print($"[NetworkManager] Игрок {peerId} вышел с экрана результатов");
 	}
 }
