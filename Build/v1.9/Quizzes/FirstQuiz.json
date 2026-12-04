@@ -1,0 +1,125 @@
+{
+  "QuizName": "Базовый английский",
+  "Questions": [
+    {
+      "QuestionID": 1,
+      "QuestionText": "Как переводится слово «Apple»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Груша", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Яблоко", "IsTrue": true },
+        { "AnswerID": 3, "AnswerText": "Банан", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Апельсин", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 2,
+      "QuestionText": "Какой глагол «to be» подходит для местоимения «I»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "is", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "are", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "am", "IsTrue": true },
+        { "AnswerID": 4, "AnswerText": "be", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 3,
+      "QuestionText": "Как сказать по-английски «Спасибо»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Please", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Sorry", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "Hello", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Thank you", "IsTrue": true }
+      ]
+    },
+    {
+      "QuestionID": 4,
+      "QuestionText": "Какой цвет означает слово «Blue»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Синий", "IsTrue": true },
+        { "AnswerID": 2, "AnswerText": "Красный", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "Зелёный", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Жёлтый", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 5,
+      "QuestionText": "Как переводится «I have a cat»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Я люблю собак", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "У меня есть кот", "IsTrue": true },
+        { "AnswerID": 3, "AnswerText": "Это моя птица", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Где моя кошка?", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 6,
+      "QuestionText": "Как будет по-английски «Собака»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Cat", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Bird", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "Dog", "IsTrue": true },
+        { "AnswerID": 4, "AnswerText": "Fish", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 7,
+      "QuestionText": "Какое число означает слово «Seven»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "5", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "6", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "7", "IsTrue": true },
+        { "AnswerID": 4, "AnswerText": "8", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 8,
+      "QuestionText": "Как переводится слово «Book»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Стол", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Книга", "IsTrue": true },
+        { "AnswerID": 3, "AnswerText": "Ручка", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Тетрадь", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 9,
+      "QuestionText": "Какой глагол «to be» нужен для «She ___ happy»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "am", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "are", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "is", "IsTrue": true },
+        { "AnswerID": 4, "AnswerText": "be", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 10,
+      "QuestionText": "Как сказать по-английски «Доброе утро»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Good night", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Good evening", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "Good afternoon", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Good morning", "IsTrue": true }
+      ]
+    },
+    {
+      "QuestionID": 11,
+      "QuestionText": "Что означает слово «Water»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Молоко", "IsTrue": false },
+        { "AnswerID": 2, "AnswerText": "Вода", "IsTrue": true },
+        { "AnswerID": 3, "AnswerText": "Чай", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Сок", "IsTrue": false }
+      ]
+    },
+    {
+      "QuestionID": 12,
+      "QuestionText": "Как переводится «My name is Alex»?",
+      "Answers": [
+        { "AnswerID": 1, "AnswerText": "Меня зовут Алекс", "IsTrue": true },
+        { "AnswerID": 2, "AnswerText": "Мой друг Алекс", "IsTrue": false },
+        { "AnswerID": 3, "AnswerText": "Я ищу Алекса", "IsTrue": false },
+        { "AnswerID": 4, "AnswerText": "Это брат Алекса", "IsTrue": false }
+      ]
+    }
+  ]
+}

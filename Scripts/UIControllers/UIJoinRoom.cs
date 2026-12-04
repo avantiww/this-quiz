@@ -17,11 +17,13 @@ public partial class UIJoinRoom : Control
 		ConnectBtn.Pressed += JoinRoom;
 
 		EventBus.Instance.JoinedRoom += OnJoinedRoom;
+		EventBus.Instance.JoinFailed += OnJoinFailed;
 	}
 
 	public override void _ExitTree()
 	{
 		EventBus.Instance.JoinedRoom -= OnJoinedRoom;
+		EventBus.Instance.JoinFailed -= OnJoinFailed;
 	}
 
 	private void JoinRoom()
@@ -42,5 +44,12 @@ public partial class UIJoinRoom : Control
 		EventBus.Instance.ClientTrueCode = RoomCodeLine.Text.Trim();
 		EventBus.Instance.ClientName = NickNameLine.Text.Trim();
 		GetTree().ChangeSceneToFile("res://Scenes/Client/PlayerLobby.tscn");
+	}
+
+	private void OnJoinFailed(string reason)
+	{
+		GD.PushWarning($"[UIJoinRoom] Ошибка входа: {reason}");
+		if (ConnectBtn != null)
+			ConnectBtn.Disabled = false;
 	}
 }

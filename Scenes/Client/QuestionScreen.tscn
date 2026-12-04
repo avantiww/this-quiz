@@ -172,7 +172,7 @@ AnswerButtonScene = ExtResource("2_xxtrm")
 
 [node name="BackGround" type="Sprite2D" parent="." unique_id=853468316]
 position = Vector2(576, 324)
-scale = Vector2(17.999998, 10.125)
+scale = Vector2(23.877, 13.435)
 texture = SubResource("GradientTexture2D_xxtrm")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1228646803]
@@ -233,6 +233,7 @@ columns = 2
 [node name="PauseOverlay" type="Panel" parent="MarginContainer" unique_id=1601248855]
 unique_name_in_owner = true
 visible = false
+custom_minimum_size = Vector2(0, 520)
 layout_mode = 2
 theme = SubResource("Theme_xxtrm")
 

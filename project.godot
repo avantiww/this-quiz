@@ -11,21 +11,26 @@ config_version=5
 [application]
 
 config/name="ThisQuiz"
-run/main_scene="uid://dwlbtfk0d2hwi"
+run/main_scene="res://Scenes/Main.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.03529412, 0.043137256, 0.05882353, 1)
+boot_splash/show_image=false
+config/icon="uid://bpy7i8j5653ti"
 
 [autoload]
 
-EventBus="*uid://dk4eauqut5fc0"
-QuizManager="*uid://b5xk3terfkbbx"
-AlgorihmManager="*uid://c73k6bvveg1ky"
-NetworkManager="*uid://vjnpw0onltq4"
-GameManager="*uid://jret4nlcev28"
-SceneChangeRequested="*uid://dq27ynsqbbkug"
+EventBus="*res://Scripts/Core/EventBus.cs"
+QuizManager="*res://Scripts/Managers/QuizManager.cs"
+AlgorihmManager="*res://Scripts/Managers/AlgorihmManager.cs"
+NetworkManager="*res://Scripts/Network/NetworkManager.cs"
+GameManager="*res://Scripts/Core/GameManager.cs"
+SceneChangeRequested="*res://Scripts/Core/SceneChangeHandler.cs"
 
 [display]
 
+window/size/mode=3
+window/size/resizable=false
+window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

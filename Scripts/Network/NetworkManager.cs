@@ -16,6 +16,7 @@ public partial class NetworkManager : Node
 	public Dictionary<long, int> LastResults { get; private set; } = new();
 
 	private int _expectedCode;
+	private bool _isJoined = false;
 
 	public override void _EnterTree() => Instance = this;
 
@@ -25,6 +26,7 @@ public partial class NetworkManager : Node
 		Multiplayer.PeerDisconnected += OnPeerDisconnected;
 		Multiplayer.ConnectedToServer += OnConnectedToServer;
 		Multiplayer.ConnectionFailed += OnConnectionFailed;
+		Multiplayer.ServerDisconnected += OnServerDisconnected;
 	}
 
 	public int CreateServer(string hostNickName = "Host")
@@ -42,7 +44,6 @@ public partial class NetworkManager : Node
 		LocalNickName = hostNickName;
 
 		Players.Clear();
-		Players[1] = hostNickName;
 		LastResults.Clear();
 
 		GD.Print($"[NetworkManager] Сервер запущен. Код: {RoomCode}, Хост: {hostNickName}");
@@ -53,12 +54,14 @@ public partial class NetworkManager : Node
 	{
 		_expectedCode = roomCode;
 		LocalNickName = nickName;
+		_isJoined = false;
 
 		var peer = new ENetMultiplayerPeer();
 		Error error = peer.CreateClient(ipAddress, Port);
 		if (error != Error.Ok)
 		{
 			GD.PrintErr($"[NetworkManager] Не удалось инициировать подключение: {error}");
+			EventBus.Instance.EmitSignal(EventBus.SignalName.JoinFailed, "Некорректный IP-адрес");
 			return;
 		}
 
@@ -104,6 +107,7 @@ public partial class NetworkManager : Node
 	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false)]
 	private void OnJoinSuccess()
 	{
+		_isJoined = true;
 		GD.Print("[NetworkManager] Успешный вход в комнату!");
 		EventBus.Instance.EmitSignal(EventBus.SignalName.JoinedRoom);
 	}
@@ -135,6 +139,23 @@ public partial class NetworkManager : Node
 	{
 		GD.PrintErr("[NetworkManager] Ошибка подключения к серверу.");
 		Multiplayer.MultiplayerPeer = null;
+		EventBus.Instance.EmitSignal(EventBus.SignalName.JoinFailed, "Не удалось подключиться к серверу");
+	}
+
+	private void OnServerDisconnected()
+	{
+		Multiplayer.MultiplayerPeer = null;
+
+		if (!_isJoined)
+		{
+			GD.PushWarning("[NetworkManager] Сервер отклонил подключение (неверный код комнаты).");
+			EventBus.Instance.EmitSignal(EventBus.SignalName.JoinFailed, "Неверный код комнаты");
+		}
+		else
+		{
+			_isJoined = false;
+			GD.Print("[NetworkManager] Соединение с сервером потеряно.");
+		}
 	}
 
 	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false)]

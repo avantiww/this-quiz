@@ -3,6 +3,7 @@ using Godot;
 
 public partial class UIHostLobby : Control
 {
+	public Label IPLb { get; set; }
 	public Label RoomCodeLb { get; set; }
 	public Label PlayerCountLb { get; set; }
 	public VBoxContainer PlayersList { get; set; }
@@ -10,10 +11,13 @@ public partial class UIHostLobby : Control
 
 	public override void _Ready()
 	{
+		IPLb = GetNodeOrNull<Label>("%Ip");
 		RoomCodeLb = GetNodeOrNull<Label>("%RoomCode");
 		PlayerCountLb = GetNodeOrNull<Label>("%PlayersCount");
 		PlayersList = GetNodeOrNull<VBoxContainer>("%PlayersList");
 		StartGameBtn = GetNodeOrNull<Button>("%StartGame");
+
+		IPLb.Text = $"IP: {GetLocalIPv4()}";
 
 		EventBus.Instance.PlayersListUpdated += UpdatePlayersUI;
 
@@ -29,18 +33,33 @@ public partial class UIHostLobby : Control
 		EventBus.Instance.PlayersListUpdated -= UpdatePlayersUI;
 	}
 
-	private void OnStartGamePressed()
+	private string GetLocalIPv4()
 	{
-		if (NetworkManager.Instance.Players.Count < 2)
+		foreach (string ip in IP.GetLocalAddresses())
 		{
-			GD.PushWarning("[UIHostLobby] Нужно минимум 2 игрока.");
-			return;
+			if (ip.Contains('.') && !ip.StartsWith("127."))
+			{
+				if (ip.StartsWith("192.168.") || ip.StartsWith("10.") || ip.StartsWith("172."))
+				{
+				return ip;
+				}
+			}
 		}
 
+		return "127.0.0.1";
+	}
+
+	private void OnStartGamePressed()
+	{
 		var quiz = QuizManager.Instance.LoadQuizByName(EventBus.Instance.CurrentQuizName);
 		if (quiz == null)
 		{
 			GD.PrintErr("[UIHostLobby] Не удалось загрузить квиз.");
+			return;
+		}
+
+		if (NetworkManager.Instance.Players.Count < 1)
+		{
 			return;
 		}
 
@@ -53,7 +72,7 @@ public partial class UIHostLobby : Control
 		var players = NetworkManager.Instance.Players;
 
 		if (PlayerCountLb != null)
-			PlayerCountLb.Text = $"\nИгроки: {players.Count - 1} / {NetworkManager.Instance.MaxPlayers}";
+			PlayerCountLb.Text = $"\nИгроки: {players.Count} / {NetworkManager.Instance.MaxPlayers}";
 
 		if (PlayersList != null)
 		{

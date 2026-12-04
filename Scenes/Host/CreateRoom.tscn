@@ -23,7 +23,7 @@ script = ExtResource("1_0ki0o")
 
 [node name="BackGround" type="Sprite2D" parent="." unique_id=1145436181]
 position = Vector2(576, 324)
-scale = Vector2(17.999998, 10.125)
+scale = Vector2(22.716, 12.775)
 texture = SubResource("GradientTexture2D_bwaol")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1997568997]

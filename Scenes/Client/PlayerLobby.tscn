@@ -24,7 +24,7 @@ PlayerCardScene = ExtResource("2_27rk3")
 
 [node name="BackGround" type="Sprite2D" parent="." unique_id=652851548]
 position = Vector2(576, 324)
-scale = Vector2(17.999998, 10.125)
+scale = Vector2(21.482, 12.085)
 texture = SubResource("GradientTexture2D_27rk3")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=445707991]

@@ -12,6 +12,7 @@ public partial class EventBus : Node
 	[Signal] public delegate void QuizSelectedEventHandler(string quizName);
 	[Signal] public delegate void JoinedRoomEventHandler();
 	[Signal] public delegate void PlayersListUpdatedEventHandler();
+	[Signal] public delegate void JoinFailedEventHandler(string reason);
 
 	[Signal] public delegate void QuestionReceivedEventHandler(
 		int index, int total, string text, string[] answers, float duration);

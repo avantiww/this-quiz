@@ -22,7 +22,7 @@ script = ExtResource("1_6olha")
 
 [node name="BackGround" type="Sprite2D" parent="." unique_id=1182849901]
 position = Vector2(576, 324)
-scale = Vector2(17.999998, 10.125)
+scale = Vector2(22.817, 12.835)
 texture = SubResource("GradientTexture2D_ahqjs")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=68290509]

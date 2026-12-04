@@ -37,7 +37,7 @@ script = ExtResource("1_hpavs")
 
 [node name="BackGround" type="Sprite2D" parent="." unique_id=523610614]
 position = Vector2(576, 324)
-scale = Vector2(17.999998, 10.125)
+scale = Vector2(22.996, 12.935)
 texture = SubResource("GradientTexture2D_hpavs")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1207997689]
@@ -76,7 +76,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("2_4qjkp")
-text = "127.0.0.1"
 placeholder_text = "IP-адрес"
 max_length = 30
 context_menu_enabled = false

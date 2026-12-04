@@ -1,37 +1,41 @@
 using Godot;
-using System.Text.Json;
 using System.Collections.Generic;
+using System.Text.Json;
+using System.IO;
 
 public partial class QuizManager : Node
 {
-	[Export] public string QuizzesFolder = "res://Data/Quizzes/";
-
 	public static QuizManager Instance { get; private set; }
+
+	public string QuizzesFolder;
+
+	private readonly JsonSerializerOptions _jsonOptions = new()
+	{
+		PropertyNameCaseInsensitive = true
+	};
+
+    public override void _Ready()
+    {
+        QuizzesFolder = GetQuizzesDirectory();
+    }
+
+	private string GetQuizzesDirectory()
+	{
+    	if (OS.HasFeature("editor"))
+        {
+            return ProjectSettings.GlobalizePath("res://Quizzes");
+        }
+        else
+        {
+            string exeDir = Path.GetDirectoryName(OS.GetExecutablePath())!;
+            return Path.Combine(exeDir, "Quizzes");
+        }
+	}
+
 
 	public override void _EnterTree()
 	{
 		Instance = this;
-	}
-
-	public Quiz LoadQuizByName(string quizName)
-	{
-		string fullPath = $"{QuizzesFolder}{quizName}.json";
-
-		if (!FileAccess.FileExists(fullPath))
-		{
-			GD.PrintErr($"Квиз с названием '{quizName}' не найден по пути: {fullPath}");
-			return null;
-		}
-
-		using var file = FileAccess.Open(fullPath, FileAccess.ModeFlags.Read);
-		string jsonContent = file.GetAsText();
-
-		var options = new JsonSerializerOptions
-		{
-			PropertyNameCaseInsensitive = true
-		};
-
-		return JsonSerializer.Deserialize<Quiz>(jsonContent, options);
 	}
 
 	public List<string> GetAllQuizNames()
@@ -39,7 +43,6 @@ public partial class QuizManager : Node
 		var quizNames = new List<string>();
 
 		using var dir = DirAccess.Open(QuizzesFolder);
-		
 		if (dir == null)
 		{
 			GD.PrintErr($"Не удалось открыть папку с тестами: {QuizzesFolder}");
@@ -53,8 +56,13 @@ public partial class QuizManager : Node
 		{
 			if (!dir.CurrentIsDir() && fileName.EndsWith(".json"))
 			{
-				string cleanName = fileName.GetBaseName();
-				quizNames.Add(cleanName);
+				string fullPath = QuizzesFolder.PathJoin(fileName);
+				Quiz quiz = LoadQuizFromFile(fullPath);
+
+				if (quiz != null && !string.IsNullOrWhiteSpace(quiz.QuizName))
+				{
+					quizNames.Add(quiz.QuizName);
+				}
 			}
 
 			fileName = dir.GetNext();
@@ -62,5 +70,58 @@ public partial class QuizManager : Node
 
 		dir.ListDirEnd();
 		return quizNames;
+	}
+
+	public Quiz LoadQuizByName(string targetQuizName)
+	{
+		using var dir = DirAccess.Open(QuizzesFolder);
+		if (dir == null)
+		{
+			GD.PrintErr($"Не удалось открыть папку с тестами: {QuizzesFolder}");
+			return null;
+		}
+
+		dir.ListDirBegin();
+		string fileName = dir.GetNext();
+
+		while (!string.IsNullOrEmpty(fileName))
+		{
+			if (!dir.CurrentIsDir() && fileName.EndsWith(".json"))
+			{
+				string fullPath = QuizzesFolder.PathJoin(fileName);
+				Quiz quiz = LoadQuizFromFile(fullPath);
+
+				if (quiz != null && quiz.QuizName == targetQuizName)
+				{
+					dir.ListDirEnd();
+					return quiz;
+				}
+			}
+
+			fileName = dir.GetNext();
+		}
+
+		dir.ListDirEnd();
+		GD.PrintErr($"Квиз с названием '{targetQuizName}' не найден ни в одном файле.");
+		return null;
+	}
+
+	private Quiz LoadQuizFromFile(string fullPath)
+	{
+		if (!Godot.FileAccess.FileExists(fullPath))
+			return null;
+
+		using var file = Godot.FileAccess.Open(fullPath, Godot.FileAccess.ModeFlags.Read);
+		string jsonContent = file.GetAsText();
+
+		try
+		{
+			return JsonSerializer.Deserialize<Quiz>(jsonContent, _jsonOptions);
+		}
+		catch (System.Exception ex)
+		{
+			GD.PrintErr($"Ошибка чтения JSON в файле {fullPath}: {ex.Message}");
+			return null;
+		}
 	}
 }
